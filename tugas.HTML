@@ -1,1 +1,705 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas Website Responsif - Presentasi</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+
+  <style>
+    :root {
+      --navy: #121936;
+      --blue: #3156d8;
+      --blue-soft: #eaf0ff;
+      --purple: #7c4dff;
+      --cyan: #35c5e8;
+      --white: #ffffff;
+      --ink: #16213e;
+      --muted: #667085;
+      --line: #dfe5f2;
+      --shadow: 0 14px 36px rgba(23, 43, 99, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #dfe6f6;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .deck {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .slide {
+      position: relative;
+      width: 100%;
+      min-height: 720px;
+      padding: 64px 78px 54px;
+      overflow: hidden;
+      background: var(--white);
+      page-break-after: always;
+    }
+
+    .slide--dark {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 92% 10%, rgba(124, 77, 255, 0.62), transparent 24%),
+        radial-gradient(circle at 4% 96%, rgba(53, 197, 232, 0.42), transparent 28%),
+        linear-gradient(135deg, #111936 0%, #263bc3 60%, #3149df 100%);
+    }
+
+    .slide--soft {
+      background: linear-gradient(135deg, #f6f8ff 0%, #eef3ff 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .slide--dark .eyebrow {
+      color: #b9d3ff;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 4px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.04em;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 22px;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.02;
+    }
+
+    h2 {
+      margin-top: 14px;
+      font-size: 42px;
+      line-height: 1.08;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    p,
+    li {
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin-top: 22px;
+      color: #d9e5ff;
+      font-size: 23px;
+      line-height: 1.45;
+    }
+
+    .meta {
+      position: absolute;
+      right: 78px;
+      bottom: 52px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+    }
+
+    .orb {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: 90px;
+      top: 172px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 46% 54% 62% 38% / 44% 42% 58% 56%;
+      transform: rotate(18deg);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0.03)
+      );
+      box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.16),
+        0 0 90px rgba(120, 160, 255, 0.25);
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      inset: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: inherit;
+    }
+
+    .content {
+      display: grid;
+      min-height: 510px;
+      align-content: center;
+      gap: 28px;
+    }
+
+    .two-column {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .three-column {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 21px;
+    }
+
+    .slide--dark .lead {
+      color: #d6e2ff;
+    }
+
+    .panel {
+      min-height: 170px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin-bottom: 13px;
+      color: var(--blue);
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .number {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--purple);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 34px;
+      color: var(--muted);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .chart-layout {
+      display: grid;
+      min-height: 515px;
+      grid-template-columns: 0.95fr 1.35fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .chart-shell {
+      height: 380px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .chart-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .source {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .flow-step {
+      min-height: 150px;
+      padding: 22px;
+      border-top: 5px solid var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .flow-step strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .flow-step p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .closing {
+      display: grid;
+      min-height: 560px;
+      place-items: center;
+      text-align: center;
+    }
+
+    .closing h2 {
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 56px;
+    }
+
+    .closing p {
+      max-width: 700px;
+      margin: 24px auto 0;
+      color: #d9e5ff;
+      font-size: 22px;
+    }
+
+    @media (max-width: 850px) {
+      .slide {
+        min-height: auto;
+        padding: 42px 28px;
+      }
+
+      .orb {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 46px auto 0;
+      }
+
+      .content,
+      .two-column,
+      .chart-layout,
+      .three-column {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .meta {
+        position: static;
+        margin-top: 40px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .slide {
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide slide--dark">
+      <span class="eyebrow">Tugas pengembangan web</span>
+
+      <h1>Website yang lebih rapi, responsif, dan interaktif.</h1>
+
+      <p class="subtitle">
+        Rangkuman kebutuhan proyek berdasarkan instruksi tugas pada screenshot.
+      </p>
+
+      <div class="orb" aria-hidden="true"></div>
+
+      <div class="meta">
+        Presentasi ringkas · 2026
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide slide--soft">
+      <div class="content">
+
+        <div>
+          <span class="eyebrow">01 · Ringkasan tugas</span>
+
+          <h2>Empat fokus utama pengembangan</h2>
+
+          <p class="lead">
+            Website lama dikembangkan ulang dengan struktur HTML yang lebih modern,
+            tampilan yang lebih menarik, serta pengalaman pengguna yang adaptif.
+          </p>
+        </div>
+
+        <div class="three-column">
+          <article class="panel">
+            <span class="number">01</span>
+
+            <h3>Struktur HTML & CSS</h3>
+
+            <p>
+              Gunakan HTML dan CSS, ubah layout tabel menjadi div,
+              lalu atur layout dengan Grid.
+            </p>
+          </article>
+
+          <article class="panel">
+            <span class="number">02</span>
+
+            <h3>Visual & interaksi</h3>
+
+            <p>
+              Buat tampilan lebih berwarna, tambahkan gambar,
+              dan manfaatkan bantuan ChatGPT.
+            </p>
+          </article>
+
+          <article class="panel">
+            <span class="number">03</span>
+
+            <h3>Responsif & kolaboratif</h3>
+
+            <p>
+              Pastikan halaman baik di desktop, tablet, dan mobile;
+              simpan proyek di GitHub.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Slide 3: Grafik Bar -->
+    <section class="slide">
+      <div class="chart-layout">
+
+        <div>
+          <span class="eyebrow">02 · Visualisasi data</span>
+
+          <h2>Komposisi persyaratan tugas</h2>
+
+          <p class="lead">
+            Kelompok pengembangan utama memiliki enam subpersyaratan.
+            Responsivitas dan repository GitHub masing-masing menjadi satu
+            persyaratan tambahan.
+          </p>
+
+          <p class="chart-note">
+            Angka menunjukkan jumlah butir persyaratan pada instruksi,
+            bukan tingkat keberhasilan proyek.
+          </p>
+
+          <p class="source">
+            Sumber: Screenshot instruksi tugas yang dilampirkan pengguna.
+          </p>
+        </div>
+
+        <div class="chart-shell">
+          <canvas
+            id="requirementsBarChart"
+            aria-label="Grafik bar jumlah persyaratan tugas"
+            role="img">
+          </canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide slide--soft">
+      <div class="content">
+
+        <div>
+          <span class="eyebrow">03 · Rencana implementasi</span>
+
+          <h2>Urutan pengerjaan yang efisien</h2>
+
+          <p class="lead">
+            Kerjakan dari fondasi struktur sampai validasi lintas perangkat.
+          </p>
+        </div>
+
+        <div class="flow">
+          <article class="flow-step">
+            <strong>1. Audit layout</strong>
+
+            <p>
+              Identifikasi tabel lama dan pecah menjadi section
+              atau div yang semantik.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <strong>2. Bangun CSS Grid</strong>
+
+            <p>
+              Susun area halaman dengan Grid dan gunakan spacing
+              yang konsisten.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <strong>3. Tambahkan visual</strong>
+
+            <p>
+              Gunakan warna, gambar, serta komponen interaktif
+              yang mendukung konten.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <strong>4. Uji & simpan</strong>
+
+            <p>
+              Uji desktop, tablet, dan mobile; lalu commit hasil
+              ke repository GitHub.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="content two-column">
+
+        <div>
+          <span class="eyebrow">04 · Checklist akhir</span>
+
+          <h2>Definisi selesai proyek</h2>
+
+          <p class="lead">
+            Gunakan checklist ini sebelum mengumpulkan hasil pekerjaan.
+          </p>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            Layout tabel sudah diubah menjadi elemen div yang lebih fleksibel.
+          </li>
+
+          <li>
+            CSS Grid digunakan pada area layout utama.
+          </li>
+
+          <li>
+            Warna, gambar, dan elemen visual sudah mendukung isi halaman.
+          </li>
+
+          <li>
+            Tampilan diuji pada desktop, tablet, dan mobile.
+          </li>
+
+          <li>
+            Proyek sudah tersimpan pada repository GitHub.
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide slide--dark">
+      <div class="closing">
+        <div>
+          <span class="eyebrow">05 · Penutup</span>
+
+          <h2>
+            Mulai dari struktur yang kuat, lalu sempurnakan pengalaman pengguna.
+          </h2>
+
+          <p>
+            Hasil akhir yang baik bukan hanya terlihat menarik,
+            tetapi juga mudah digunakan di berbagai ukuran perangkat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Data diturunkan dari screenshot instruksi:
+    // 6 subbutir pengembangan website,
+    // 1 persyaratan responsivitas,
+    // 1 persyaratan repository GitHub.
+
+    const chartCanvas =
+      document.getElementById("requirementsBarChart");
+
+    new Chart(chartCanvas, {
+      type: "bar",
+
+      data: {
+        labels: [
+          "Pengembangan website",
+          "Responsivitas",
+          "Repository GitHub"
+        ],
+
+        datasets: [
+          {
+            label: "Jumlah butir persyaratan",
+
+            data: [6, 1, 1],
+
+            backgroundColor: [
+              "#3156d8",
+              "#7c4dff",
+              "#35c5e8"
+            ],
+
+            borderColor: [
+              "#2446c0",
+              "#6438df",
+              "#20a9cc"
+            ],
+
+            borderWidth: 1,
+            borderRadius: 8,
+            barThickness: 46
+          }
+        ]
+      },
+
+      options: {
+        animation: false,
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+          legend: {
+            display: false
+          },
+
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                return `${context.raw} butir persyaratan`;
+              }
+            }
+          }
+        },
+
+        scales: {
+          x: {
+            grid: {
+              display: false
+            },
+
+            ticks: {
+              color: "#344054",
+
+              font: {
+                size: 13,
+                weight: "600"
+              },
+
+              maxRotation: 0,
+              minRotation: 0
+            }
+          },
+
+          y: {
+            beginAtZero: true,
+            suggestedMax: 7,
+
+            ticks: {
+              stepSize: 1,
+              color: "#667085",
+
+              font: {
+                size: 12
+              }
+            },
+
+            title: {
+              display: true,
+              text: "Jumlah butir",
+              color: "#344054",
+
+              font: {
+                size: 13,
+                weight: "700"
+              }
+            },
+
+            grid: {
+              color: "#e5eaf4"
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
